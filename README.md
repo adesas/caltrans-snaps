@@ -15,6 +15,30 @@ API** data source were inspired by
 (an S3/AWS-oriented project without a license — this is an independent
 implementation retargeted at local storage + Cloudflare Tunnel serving).
 
+## ⚠️ Service notice — rate-limited by Caltrans (since 2026-11-23 08:14 PST)
+
+All recording is **paused**. Since 08:14 PST on Nov 23 the Caltrans video edge
+(`wzmedia.dot.ca.gov`) has been silently dropping every TCP connection from the
+residential IP this archive runs on — while Caltrans' other hosts work fine and
+the very same streams play normally from elsewhere (verified via an external
+relay). That's a targeted IP block, not an outage: ~49 simultaneous HLS streams
+(~60 segment requests/s sustained) from one home address is exactly the
+signature their edge abuse-filtering drops. This is the second such block
+(the first cleared by itself the same day).
+
+**What this does and doesn't mean:**
+- The cameras are fine — feeds play worldwide.
+- The archive is fine — everything recorded through **07:00 PST Nov 23** stays
+  browsable and exportable, and the whole 30-day window is unaffected.
+- The recording gap is honest: nothing after 08:00 PST Nov 23 until the block
+  clears; the recorder appends around gaps, so nothing is corrupted.
+- The recorder service is **deliberately stopped** while blocked — retrying
+  only prolongs a firewall block. On resume it walks cameras back in one by
+  one (5 s apart) to avoid instantly tripping the filter again.
+
+Caltrans District 3 has been contacted with a whitelist/usage request. When
+access returns: one `curl` test, then `systemctl start caltrans-snaps`.
+
 ## How it works
 
 ```
